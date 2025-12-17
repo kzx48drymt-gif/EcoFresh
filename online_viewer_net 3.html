@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>EcoFresh – Comida Saludable</title>
+
+<style>
+body{font-family:Arial;margin:0;background:#f4f7f5}
+header{background:#2e7d32;color:#fff;padding:20px;text-align:center}
+.container{padding:20px}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 4px 8px rgba(0,0,0,.1)}
+.card img{width:100%;height:180px;object-fit:cover}
+.card h3,.card p,.price{margin:10px}
+.price{color:#2e7d32;font-weight:bold}
+button{margin:10px;padding:10px;width:calc(100% - 20px);background:#2e7d32;color:#fff;border:none;border-radius:5px;cursor:pointer}
+button:hover{background:#1b5e20}
+footer{background:#1b5e20;color:#fff;text-align:center;padding:15px}
+
+/* MODAL */
+.modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.6);justify-content:center;align-items:center}
+.modal-content{background:#fff;border-radius:10px;max-width:500px;width:90%;padding:15px;text-align:center}
+.modal-content img{width:100%;border-radius:10px}
+.close{float:right;cursor:pointer}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🥗 EcoFresh</h1>
+<p>Comida saludable a domicilio</p>
+</header>
+
+<div class="container">
+<h2>Menú</h2>
+
+<div class="menu">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1">
+<h3>Ensalada Verde</h3>
+<div class="price">$120 MXN</div>
+<button onclick="openModal(
+'Ensalada Verde',
+'https://images.unsplash.com/photo-1555939594-58d7cb561ad1',
+'Lechuga, espinaca, aguacate, pollo a la plancha'
+)">Ordenar</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1543353071-873f17a7a088">
+<h3>Wrap Integral</h3>
+<div class="price">$110 MXN</div>
+<button onclick="openModal(
+'Wrap Integral',
+'https://images.unsplash.com/photo-1543353071-873f17a7a088',
+'Tortilla integral, pavo, lechuga, tomate'
+)">Ordenar</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1495214783159-3503fd1b572d">
+<h3>Desayuno Fit</h3>
+<div class="price">$90 MXN</div>
+<button onclick="openModal(
+'Desayuno Fit',
+'https://images.unsplash.com/photo-1495214783159-3503fd1b572d',
+'Avena, fruta fresca, miel natural'
+)">Ordenar</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1623065422902-30a2d299bbe4">
+<h3>Jugos Naturales</h3>
+<div class="price">$55 MXN</div>
+<button onclick="openModal(
+'Jugos Naturales',
+'https://images.unsplash.com/photo-1623065422902-30a2d299bbe4',
+'Naranja, manzana, espinaca, zanahoria'
+)">Ordenar</button>
+</div>
+
+</div>
+
+<h2>Combos</h2>
+
+<div class="menu">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061">
+<h3>Combo Desayuno</h3>
+<p>Desayuno Fit + Jugo natural</p>
+<div class="price">$130 MXN</div>
+<button onclick="openModal(
+'Combo Desayuno',
+'https://images.unsplash.com/photo-1490645935967-10de6ba17061',
+'Desayuno Fit, jugo natural'
+)">Ordenar</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288">
+<h3>Combo Proteína</h3>
+<p>Wrap integral + Ensalada verde</p>
+<div class="price">$210 MXN</div>
+<button onclick="openModal(
+'Combo Proteína',
+'https://images.unsplash.com/photo-1467003909585-2f8a72700288',
+'Wrap integral, ensalada verde'
+)">Ordenar</button>
+</div>
+
+</div>
+</div>
+
+<!-- MODAL -->
+<div id="modal" class="modal" onclick="closeModal()">
+<div class="modal-content" onclick="event.stopPropagation()">
+<span class="close" onclick="closeModal()">✖</span>
+
+<div id="stepPreview">
+<h2 id="modalTitle"></h2>
+<img id="modalImg">
+<p><strong>Ingredientes:</strong></p>
+<p id="modalIngredients"></p>
+<button onclick="confirmOrder()">Confirmar pedido</button>
+</div>
+
+<div id="stepConfirm" style="display:none">
+<h2>✅ Pedido confirmado</h2>
+<p>Gracias por elegir <strong>EcoFresh</strong></p>
+<p>Tu pedido está en preparación 🌱</p>
+<button onclick="closeModal()">Cerrar</button>
+</div>
+
+</div>
+</div>
+
+<footer>
+
+<p>Hecho por <strong>Alejandro Bernal Bouttier</strong></p>
+</footer>
+
+<script>
+function openModal(title,img,ingredients){
+modal.style.display="flex"
+stepPreview.style.display="block"
+stepConfirm.style.display="none"
+modalTitle.innerText=title
+modalImg.src=img
+modalIngredients.innerText=ingredients
+}
+function confirmOrder(){
+stepPreview.style.display="none"
+stepConfirm.style.display="block"
+}
+function closeModal(){
+modal.style.display="none"
+}
+</script>
+
+</body>
+</html>
